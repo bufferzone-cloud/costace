@@ -10323,6 +10323,137 @@ body.dark-mode .program-code-display {
 .paid-course-unlock-note i {color:var(--gold-dark);margin-right:5px}
 .paid-course-pay-btn {width:100%;min-height:48px;border-radius:14px!important;font-size:.78rem!important;font-weight:900!important}
 
+
+/* ============================================================
+   UTOM VOICE ASSISTANT — ADDITIVE STYLES ONLY
+   Existing portal styles and components are left untouched.
+   ============================================================ */
+#utomVoiceFab {
+    position: fixed;
+    right: 20px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 9500;
+    width: 62px;
+    height: 62px;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(145deg, #f5b042, #ff6b00);
+    box-shadow: 0 10px 28px rgba(220, 132, 24, .34), 0 3px 8px rgba(0,0,0,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+#utomVoiceFab:hover { transform: translateY(-3px) scale(1.03); }
+#utomVoiceFab:active { transform: scale(.94); }
+#utomVoiceFab i { font-size: 23px; }
+#utomVoiceFab.listening {
+    animation: utomVoicePulse 1.35s ease-in-out infinite;
+    background: linear-gradient(145deg, #e34b4b, #b91c1c);
+}
+#utomVoiceFab.processing {
+    background: linear-gradient(145deg, #263a67, #4267a8);
+}
+@keyframes utomVoicePulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(230,57,70,.32), 0 10px 28px rgba(0,0,0,.16); }
+    50% { box-shadow: 0 0 0 13px rgba(230,57,70,0), 0 10px 28px rgba(0,0,0,.16); }
+}
+#utomVoicePanel {
+    position: fixed;
+    right: 20px;
+    bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+    z-index: 9499;
+    width: min(390px, calc(100vw - 28px));
+    max-height: min(74vh, 650px);
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid rgba(245,176,66,.35);
+    border-radius: 24px;
+    background: var(--card-bg, #fff);
+    color: var(--text, #1a1d28);
+    box-shadow: 0 18px 55px rgba(0,0,0,.2);
+    display: none;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+#utomVoicePanel.open { display: block; animation: utomVoicePanelIn .24s ease-out; }
+@keyframes utomVoicePanelIn {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.utom-voice-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.utom-voice-orb {
+    width:46px; height:46px; flex:0 0 46px; border-radius:16px;
+    display:grid; place-items:center; color:#fff; font-size:19px;
+    background:linear-gradient(145deg,#f5b042,#ff6b00);
+    box-shadow:0 7px 18px rgba(245,176,66,.25);
+}
+.utom-voice-heading { min-width:0; flex:1; }
+.utom-voice-heading strong { display:block; font-size:15px; font-weight:900; }
+.utom-voice-heading small { display:block; color:var(--text-secondary); font-size:11px; margin-top:2px; }
+#utomVoiceClose {
+    width:34px; height:34px; border:0; border-radius:50%;
+    color:var(--text-secondary); background:var(--bg); cursor:pointer;
+}
+.utom-voice-status {
+    padding:12px 14px; border-radius:15px; background:var(--bg);
+    border:1px solid var(--border-color); margin-bottom:10px;
+}
+.utom-voice-status small {
+    display:block; color:var(--text-secondary); font-size:9px;
+    text-transform:uppercase; letter-spacing:1px; font-weight:900; margin-bottom:5px;
+}
+#utomVoiceTranscript { font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+#utomVoiceResponse {
+    font-size:12px; line-height:1.55; color:var(--text-secondary);
+    min-height:20px; margin:10px 2px 13px;
+}
+.utom-voice-actions { display:flex; gap:8px; }
+.utom-voice-actions button {
+    flex:1; min-height:43px; border:0; border-radius:14px; cursor:pointer;
+    font-size:12px; font-weight:800; display:flex; align-items:center;
+    justify-content:center; gap:7px;
+}
+#utomVoiceListen {
+    color:#fff; background:linear-gradient(135deg,#d4952a,#ff6b00);
+}
+#utomVoiceType {
+    color:var(--text); background:var(--bg); border:1px solid var(--border-color);
+}
+#utomVoiceTypedCommand {
+    display:none; width:100%; margin-top:10px; padding:11px 13px;
+    border:1px solid var(--border-color); border-radius:13px;
+    background:var(--bg); color:var(--text); outline:none; font-size:13px;
+}
+#utomVoiceTypedCommand:focus { border-color:var(--gold); }
+#utomVoiceExamples { margin-top:14px; }
+#utomVoiceExamples strong {
+    display:block; font-size:10px; color:var(--text-secondary);
+    text-transform:uppercase; letter-spacing:.8px; margin-bottom:8px;
+}
+.utom-voice-example {
+    display:flex; align-items:center; gap:9px; width:100%; text-align:left;
+    padding:9px 10px; margin:5px 0; border:1px solid var(--border-color);
+    border-radius:12px; color:var(--text); background:transparent;
+    font-size:11px; cursor:pointer;
+}
+.utom-voice-example i { color:var(--gold-dark); width:15px; text-align:center; }
+.utom-voice-example:hover { background:var(--gold-light); border-color:var(--gold); }
+#utomVoicePrivacy {
+    display:block; margin-top:12px; color:var(--text-secondary);
+    font-size:9px; line-height:1.5;
+}
+@media (max-width:480px) {
+    #utomVoiceFab { right:15px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); width:56px; height:56px; }
+    #utomVoicePanel { right:10px; bottom:calc(84px + env(safe-area-inset-bottom, 0px)); width:calc(100vw - 20px); padding:15px; border-radius:20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #utomVoiceFab, #utomVoicePanel { animation:none !important; transition:none !important; }
+}
+
 </style>
 
 <style id="utom-home-macos-refresh">
@@ -11738,7 +11869,85 @@ body.dark-mode #homePage .home-sticky-header{
     <!-- ===== CHAT IMAGE LIGHTBOX ===== -->
     <div id="chatLightbox" class="chat-lightbox"><img id="chatLightboxImg" src="" alt="" /></div>
 
-    <script type="module">
+    
+<!-- ==========================================================
+     UTOM VOICE ASSISTANT — ADDITIVE UI
+     ========================================================== -->
+<button id="utomVoiceFab" type="button" aria-label="Open UTOM voice assistant"
+        title="Talk to UTOM" aria-controls="utomVoicePanel" aria-expanded="false">
+    <i class="fas fa-microphone"></i>
+</button>
+
+<section id="utomVoicePanel" role="dialog" aria-label="UTOM Voice Assistant"
+         aria-modal="false">
+    <div class="utom-voice-head">
+        <div class="utom-voice-orb"><i class="fas fa-wave-square"></i></div>
+        <div class="utom-voice-heading">
+            <strong>UTOM Voice Assistant</strong>
+            <small>Your academic portal, by voice</small>
+        </div>
+        <button id="utomVoiceClose" type="button" aria-label="Close voice assistant">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <div class="utom-voice-status">
+        <small>What UTOM heard</small>
+        <div id="utomVoiceTranscript" aria-live="polite">Tap the microphone and speak a command.</div>
+    </div>
+
+    <div id="utomVoiceResponse" aria-live="polite">
+        Try saying: “UTOM, show my pending assignments.”
+    </div>
+
+    <div class="utom-voice-actions">
+        <button id="utomVoiceListen" type="button">
+            <i class="fas fa-microphone"></i> Start listening
+        </button>
+        <button id="utomVoiceType" type="button">
+            <i class="fas fa-keyboard"></i> Type instead
+        </button>
+    </div>
+
+    <input id="utomVoiceTypedCommand" type="text"
+           placeholder="Type a command, e.g. UTOM open my notes"
+           autocomplete="off" />
+
+    <div id="utomVoiceExamples">
+        <strong>Try a command</strong>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, download my CA">
+            <i class="fas fa-chart-column"></i> Download my CA
+        </button>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, open my newest assignment">
+            <i class="fas fa-file-pen"></i> Open newest assignment
+        </button>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, download my latest receipt">
+            <i class="fas fa-receipt"></i> Download latest receipt
+        </button>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, do I have any class notes">
+            <i class="fas fa-book-open"></i> Check class notes
+        </button>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, show me my pending assignments">
+            <i class="fas fa-list-check"></i> Pending assignments
+        </button>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, open my Mathematics notes">
+            <i class="fas fa-book"></i> Open Mathematics notes
+        </button>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, how much do I owe">
+            <i class="fas fa-wallet"></i> Check pending payments
+        </button>
+        <button class="utom-voice-example" type="button" data-voice-command="UTOM, show my examination results">
+            <i class="fas fa-graduation-cap"></i> Examination records
+        </button>
+    </div>
+
+    <small id="utomVoicePrivacy">
+        Your microphone is only used after you tap Start listening. Voice recognition
+        availability depends on the browser or Android WebView.
+    </small>
+</section>
+
+<script type="module">
 // =================================================================
 // ===== FIREBASE SETUP ============================================
 // =================================================================
@@ -23906,6 +24115,410 @@ window.refreshProfileAfterEdit = function () {
 
 
 console.log('✅ UTOM Student — dual-source assessments & payments ready (admin + lecturer).');
+
+
+// ================================================================
+// UTOM VOICE ASSISTANT — ADDITIVE COMMAND HANDLERS
+// This module uses the portal's existing Firebase data and functions.
+// It does not write to Firebase or alter the database schema.
+// ================================================================
+const utomVoiceState = {
+    recognition: null,
+    listening: false,
+    busy: false,
+    lastTranscript: '',
+    opened: false
+};
+
+const utomVoiceElements = {
+    fab: document.getElementById('utomVoiceFab'),
+    panel: document.getElementById('utomVoicePanel'),
+    close: document.getElementById('utomVoiceClose'),
+    listen: document.getElementById('utomVoiceListen'),
+    type: document.getElementById('utomVoiceType'),
+    typed: document.getElementById('utomVoiceTypedCommand'),
+    transcript: document.getElementById('utomVoiceTranscript'),
+    response: document.getElementById('utomVoiceResponse')
+};
+
+function utomVoiceSetResponse(message, speak = true) {
+    if (utomVoiceElements.response) utomVoiceElements.response.textContent = message;
+    if (speak && 'speechSynthesis' in window) {
+        try {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(String(message));
+            utterance.lang = 'en-ZM';
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            window.speechSynthesis.speak(utterance);
+        } catch (error) {
+            console.warn('[UTOM Voice] Speech response unavailable:', error);
+        }
+    }
+}
+
+function utomVoiceSetTranscript(value) {
+    utomVoiceState.lastTranscript = String(value || '');
+    if (utomVoiceElements.transcript) {
+        utomVoiceElements.transcript.textContent = utomVoiceState.lastTranscript || 'Listening…';
+    }
+}
+
+function utomVoiceOpenPanel() {
+    utomVoiceElements.panel?.classList.add('open');
+    utomVoiceElements.fab?.setAttribute('aria-expanded', 'true');
+    utomVoiceState.opened = true;
+}
+
+function utomVoiceClosePanel() {
+    utomVoiceElements.panel?.classList.remove('open');
+    utomVoiceElements.fab?.setAttribute('aria-expanded', 'false');
+    utomVoiceState.opened = false;
+    utomVoiceStopListening();
+}
+
+function utomVoiceStopListening() {
+    if (utomVoiceState.recognition && utomVoiceState.listening) {
+        try { utomVoiceState.recognition.stop(); } catch (_) {}
+    }
+    utomVoiceState.listening = false;
+    utomVoiceElements.fab?.classList.remove('listening');
+    if (utomVoiceElements.listen) {
+        utomVoiceElements.listen.innerHTML = '<i class="fas fa-microphone"></i> Start listening';
+    }
+}
+
+function utomVoiceNormalize(text) {
+    return String(text || '')
+        .toLowerCase()
+        .replace(/[’']/g, '')
+        .replace(/[.,!?;:]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/^(hey\s+)?utom[\s,]*/, '')
+        .replace(/^(please\s+)/, '');
+}
+
+function utomVoiceTimestamp(item) {
+    const candidates = [
+        item?.createdAt, item?.timestamp, item?.submittedAt,
+        item?.updatedAt, item?.date, item?.created
+    ];
+    for (const value of candidates) {
+        if (typeof value === 'number' && Number.isFinite(value)) return value;
+        if (typeof value === 'string' && value.trim()) {
+            const parsed = Date.parse(value);
+            if (Number.isFinite(parsed)) return parsed;
+        }
+    }
+    return 0;
+}
+
+function utomVoiceVisibleNotes() {
+    return (classNotes || []).filter(isClassNoteForCurrentUser);
+}
+
+function utomVoiceAvailableAssignments() {
+    const now = Date.now();
+    return (allAssessments || []).filter(assessment => {
+        if (assessment.type !== 'assignment') return false;
+        const hasAccess = (assessment.registerIds || []).some(id => userRegisterIds.has(id));
+        if (!hasAccess) return false;
+        if (!['published', 'ongoing'].includes(String(assessment.status || '').toLowerCase())) return false;
+        const deadline = getAssignmentDeadline(assessment);
+        if (deadline !== null && deadline <= now) return false;
+        const completed = (allAssessmentResponses || []).some(response =>
+            response.assessmentId === assessment.id &&
+            response.userId === currentUser?.uid &&
+            ['completed', 'ended'].includes(String(response.status || '').toLowerCase())
+        );
+        return !completed;
+    }).sort((a, b) => utomVoiceTimestamp(b) - utomVoiceTimestamp(a));
+}
+
+function utomVoiceOpenAssignment(assignment) {
+    if (!assignment) {
+        utomVoiceSetResponse('I could not find an available assignment for your registered class.');
+        return;
+    }
+    // Show the existing assignment confirmation flow; do not silently start an attempt.
+    showAssessmentSelection([assignment], 'assignment');
+    utomVoiceSetResponse(`I found your newest available assignment: ${assignment.name || 'Assignment'}. Review it in the assignment window.`);
+}
+
+function utomVoiceOpenLatestReceipt(download = false) {
+    const transactions = [...(allUserTransactions || [])]
+        .filter(tx => tx && tx.status && !['rejected', 'declined', 'failed'].includes(String(tx.status).toLowerCase()))
+        .sort((a, b) => utomVoiceTimestamp(b) - utomVoiceTimestamp(a));
+    const latest = transactions[0];
+    if (!latest) {
+        utomVoiceSetResponse('I could not find a receipt in your transaction history.');
+        return;
+    }
+    showReceiptModal(latest);
+    if (download) {
+        // Let the existing receipt modal finish rendering before invoking its existing download function.
+        setTimeout(() => {
+            if (typeof downloadReceiptHTML === 'function') downloadReceiptHTML(latest);
+        }, 250);
+        utomVoiceSetResponse('Your latest receipt is being prepared for download.');
+    } else {
+        utomVoiceSetResponse('I opened your latest receipt.');
+    }
+}
+
+function utomVoiceOpenClassNotes(subject = '') {
+    const notes = utomVoiceVisibleNotes();
+    if (!notes.length) {
+        showPage('classNotes');
+        utomVoiceSetResponse('You do not have any class notes shared with your account yet.');
+        return;
+    }
+
+    const wanted = String(subject || '').trim().toLowerCase();
+    const matched = wanted
+        ? notes.filter(note => String(note.courseName || '').toLowerCase().includes(wanted))
+        : notes;
+    if (wanted && !matched.length) {
+        showPage('classNotes');
+        utomVoiceSetResponse(`I could not find class notes matching ${subject}. I opened your complete class notes list.`);
+        return;
+    }
+
+    const note = [...matched].sort((a, b) => utomVoiceTimestamp(b) - utomVoiceTimestamp(a))[0];
+    const docs = note.docs || [];
+    if (docs.length) {
+        openClassNoteDoc(note.id, 0);
+        utomVoiceSetResponse(`I opened ${note.courseName || 'your class notes'}. The document is available in the notes preview.`);
+    } else {
+        showPage('classNotes');
+        utomVoiceSetResponse(`I found ${note.courseName || 'class notes'}, but there is no document attached. You can view its available media and voice notes on the Class Notes page.`);
+    }
+}
+
+async function utomVoiceDownloadCA() {
+    if (!currentUser) {
+        utomVoiceSetResponse('Please sign in before I access your academic records.');
+        return;
+    }
+    showPage('caResults');
+    utomVoiceSetResponse('I am loading your continuous assessment score sheet.');
+    try {
+        await loadStudentAcademicYears();
+        await studentCALoadRegistrationSetup();
+        renderStudentCAResults();
+
+        // renderStudentCAResults builds the export model asynchronously.
+        let attempts = 0;
+        while ((!studentCAExportRows?.length || !studentCAExportSummary) && attempts < 20) {
+            await new Promise(resolve => setTimeout(resolve, 250));
+            attempts++;
+        }
+        if (studentCAExportRows?.length && studentCAExportSummary) {
+            await downloadStudentCAScoreSheetPNG();
+            utomVoiceSetResponse('Your continuous assessment score sheet has been downloaded.');
+        } else {
+            utomVoiceSetResponse('There is no CA score sheet available to download yet. I opened your CA page so you can check the records.');
+        }
+    } catch (error) {
+        console.error('[UTOM Voice] CA download failed:', error);
+        utomVoiceSetResponse('I could not prepare your CA score sheet. Please try again from the CA page.');
+    }
+}
+
+function utomVoiceShowPendingAssignments() {
+    const assignments = utomVoiceAvailableAssignments();
+    if (!assignments.length) {
+        utomVoiceSetResponse('You have no pending assignments available right now.');
+        return;
+    }
+    showAssessmentSelection(assignments, 'assignment');
+    utomVoiceSetResponse(`You have ${assignments.length} pending assignment${assignments.length === 1 ? '' : 's'}. I opened the list for you.`);
+}
+
+async function utomVoiceCheckBalance() {
+    const pending = (allUserTransactions || []).filter(tx =>
+        String(tx.status || '').toLowerCase() === 'pending'
+    );
+    const total = pending.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+    if (!pending.length) {
+        utomVoiceSetResponse('I found no pending payment transactions in your transaction history. This does not necessarily mean every course is paid; check any locked course for its access status.');
+        return;
+    }
+    utomVoiceSetResponse(`Your transaction history shows ${pending.length} pending payment${pending.length === 1 ? '' : 's'}, totalling ${total.toFixed(2)} Zambian kwacha. These are submitted payments awaiting review, not necessarily your full outstanding course balance.`);
+    showPage('transactionHistory');
+}
+
+function utomVoiceShowExamRecords() {
+    // This portal has an assessment-history page and a separate CA score sheet.
+    // It does not define a separate examination-results dataset or timetable dataset.
+    showPage('assessmentHistory');
+    utomVoiceSetResponse('I opened your assessment history. For recorded continuous assessment marks, say: UTOM, download my CA.');
+}
+
+async function utomVoiceExecute(rawCommand) {
+    if (!currentUser) {
+        utomVoiceSetResponse('Please sign in to use your personal UTOM assistant.');
+        return;
+    }
+    const command = utomVoiceNormalize(rawCommand);
+    if (!command) {
+        utomVoiceSetResponse('I did not catch a command. Please try again.');
+        return;
+    }
+
+    if (/\b(download|show|open|view|check).*\b(ca|continuous assessment|score sheet)\b|\b(ca|continuous assessment)\b.*\b(download|show|open|view)\b/.test(command)) {
+        await utomVoiceDownloadCA();
+        return;
+    }
+
+    if (/\b(latest|newest|most recent)\b.*\b(assignment)\b|\b(open|start|view)\b.*\b(newest|latest)\b.*\bassignment\b/.test(command)) {
+        const newest = utomVoiceAvailableAssignments()[0];
+        utomVoiceOpenAssignment(newest);
+        return;
+    }
+
+    if (/\b(pending|outstanding|remaining)\b.*\b(assignments?)\b|\b(assignments?)\b.*\b(pending|outstanding)\b/.test(command)) {
+        utomVoiceShowPendingAssignments();
+        return;
+    }
+
+    if (/\b(download|open|show|view)\b.*\b(latest|newest|most recent)\b.*\b(receipt)\b|\b(latest|newest)\b.*\breceipt\b/.test(command)) {
+        utomVoiceOpenLatestReceipt(true);
+        return;
+    }
+
+    if (/\b(receipt|payment receipt)\b/.test(command) && /\b(download|open|show|view)\b/.test(command)) {
+        utomVoiceOpenLatestReceipt(true);
+        return;
+    }
+
+    if (/\b(class notes?|notes)\b/.test(command) && /\b(do i have|any|show|open|find|check|my)\b/.test(command)) {
+        const subjectMatch = command.match(/\b(?:open|show|find)\s+(?:my\s+)?(.+?)\s+notes?\b/);
+        const subject = subjectMatch
+            ? subjectMatch[1].replace(/\b(class|lecture|course)\b/g, '').trim()
+            : '';
+        utomVoiceOpenClassNotes(subject);
+        return;
+    }
+
+    if (/\b(how much|balance|owe|outstanding|pending payment|payments due)\b/.test(command)) {
+        await utomVoiceCheckBalance();
+        return;
+    }
+
+    if (/\b(examination results?|exam results?|my results?|assessment history)\b/.test(command)) {
+        utomVoiceShowExamRecords();
+        return;
+    }
+
+    if (/\b(classes|class|lessons?)\b/.test(command) && /\b(today|timetable|schedule)\b/.test(command)) {
+        utomVoiceSetResponse('Your current UTOM student portal file does not contain a student timetable or daily class schedule feature yet.');
+        return;
+    }
+
+    if (/\b(help|commands|what can you do)\b/.test(command)) {
+        utomVoiceSetResponse('I can download your CA, open the newest assignment, list pending assignments, download your latest receipt, find class notes, check pending payment transactions and open assessment history.');
+        return;
+    }
+
+    utomVoiceSetResponse('I did not recognise that command. Try asking me to download your CA, open your newest assignment, find class notes or check your pending assignments.');
+}
+
+function utomVoiceStartListening() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        utomVoiceSetResponse('Voice recognition is not supported by this browser or Android WebView. You can use Type instead, or enable a compatible speech recognition plugin in the Android app.');
+        utomVoiceElements.typed.style.display = 'block';
+        utomVoiceElements.typed.focus();
+        return;
+    }
+
+    if (utomVoiceState.listening) {
+        utomVoiceStopListening();
+        return;
+    }
+
+    utomVoiceOpenPanel();
+    try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-ZM';
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+        utomVoiceState.recognition = recognition;
+        utomVoiceState.listening = true;
+        utomVoiceElements.fab?.classList.add('listening');
+        utomVoiceElements.listen.innerHTML = '<i class="fas fa-stop"></i> Stop listening';
+        utomVoiceSetTranscript('Listening…');
+        utomVoiceSetResponse('I am listening. Say a UTOM command.');
+
+        recognition.onresult = async event => {
+            let interim = '';
+            let finalText = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                const transcript = event.results[i][0]?.transcript || '';
+                if (event.results[i].isFinal) finalText += transcript;
+                else interim += transcript;
+            }
+            utomVoiceSetTranscript(finalText || interim);
+            if (finalText.trim()) {
+                utomVoiceStopListening();
+                await utomVoiceExecute(finalText);
+            }
+        };
+        recognition.onerror = event => {
+            utomVoiceStopListening();
+            const message = event.error === 'not-allowed'
+                ? 'Microphone permission was denied. Allow microphone access in your browser or app settings.'
+                : `Voice recognition stopped (${event.error || 'unknown error'}). Please try again or type your command.`;
+            utomVoiceSetResponse(message, false);
+        };
+        recognition.onend = () => {
+            if (utomVoiceState.listening) utomVoiceStopListening();
+        };
+        recognition.start();
+    } catch (error) {
+        utomVoiceStopListening();
+        console.error('[UTOM Voice] Could not start recognition:', error);
+        utomVoiceSetResponse('I could not start the microphone. Check microphone permission and try again.');
+    }
+}
+
+utomVoiceElements.fab?.addEventListener('click', () => {
+    if (utomVoiceState.opened) utomVoiceClosePanel();
+    else utomVoiceOpenPanel();
+});
+utomVoiceElements.close?.addEventListener('click', utomVoiceClosePanel);
+utomVoiceElements.listen?.addEventListener('click', utomVoiceStartListening);
+
+utomVoiceElements.type?.addEventListener('click', () => {
+    utomVoiceElements.typed.style.display =
+        utomVoiceElements.typed.style.display === 'block' ? 'none' : 'block';
+    if (utomVoiceElements.typed.style.display === 'block') utomVoiceElements.typed.focus();
+});
+
+utomVoiceElements.typed?.addEventListener('keydown', async event => {
+    if (event.key !== 'Enter') return;
+    const command = utomVoiceElements.typed.value.trim();
+    if (!command) return;
+    utomVoiceSetTranscript(command);
+    utomVoiceElements.typed.value = '';
+    await utomVoiceExecute(command);
+});
+
+document.querySelectorAll('.utom-voice-example').forEach(button => {
+    button.addEventListener('click', async () => {
+        const command = button.dataset.voiceCommand || '';
+        utomVoiceSetTranscript(command);
+        await utomVoiceExecute(command);
+    });
+});
+
+// Optional public helper for testing commands from the browser console.
+window.utomRunVoiceCommand = utomVoiceExecute;
+console.log('[UTOM] Voice assistant command handlers loaded.');
+
 </script>
 </body>
 </html>
